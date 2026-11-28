@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM Spares &amp; Reverse Logistics Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .ind-grid-bg {
+      background-color: #f4f6f9;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tabular-nums-data {
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-photo-tile img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .hero-photo-tile:hover img {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="ind-grid-bg text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-700 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 0: EXECUTIVE SPLIT-SCREEN INDUSTRIAL SIGN IN                     -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-[#071120]">
+
+    <!-- LEFT PANEL: MANUFACTURING, PRECISION STORES & LOGISTICS SHOWCASE -->
+    <div class="lg:col-span-7 xl:col-span-8 relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 xl:p-12 text-white border-b lg:border-b-0 lg:border-r border-slate-800/90">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#071120] via-[#0b1d36] to-[#081324] pointer-events-none"></div>
+      <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+
+      <!-- Top Enterprise Header -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-600/90 border border-blue-400/30 flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="1.5"></rect>
+              <line x1="7" y1="8.5" x2="17" y2="8.5"></line>
+              <line x1="7" y1="12.5" x2="12" y2="12.5"></line>
+              <circle cx="16.5" cy="14.5" r="1.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm sm:text-base font-bold tracking-tight text-white">ATM Spares &amp; Reverse Logistics Control</div>
+            <div class="font-mono text-[11px] text-blue-300/90 tracking-wider uppercase">Manufacturing &bull; Central Stores &bull; Logistics</div>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700/80 font-mono text-[11px] text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          TWO-WAY LEDGER
+        </span>
+      </div>
+
+      <!-- Center Headline & 3-Pillar Visual Mosaic -->
+      <div class="relative z-10 my-8 lg:my-6">
+        <div class="max-w-2xl mb-6">
+          <h2 class="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight leading-tight text-white">
+            Stores-to-Engineer Dispatch &amp; Field Redispatch to Stores.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-xl">
+            Central Stores issues multi-spare dispatches to field engineers and tracks faulty, excess, or warranty returns back to stores.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Pillar 1: ATM Manufacturing -->
+          <div class="hero-photo-tile group relative h-40 sm:h-48 rounded-xl overflow-hidden border border-slate-700/80 bg-[#0c213d]">
+            <svg class="w-full h-full object-cover opacity-85 group-hover:opacity-100" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATM manufacturing assembly bay">
+              <rect width="640" height="480" fill="#0d2342" />
+              <path d="M0 120H640M0 240H640M0 360H640" stroke="#1e3a63" stroke-width="1.5" />
+              <path d="M160 0V480M320 0V480M480 0V480" stroke="#1e3a63" stroke-width="1.5" />
+              <rect x="90" y="135" width="160" height="230" rx="10" fill="#132f56" stroke="#38bdf8" stroke-width="2" />
+              <rect x="115" y="160" width="110" height="75" rx="4" fill="#09182e" stroke="#60a5fa" stroke-width="1.5" />
+              <rect x="115" y="255" width="75" height="18" rx="3" fill="#1d4ed8" />
+              <circle cx="212" cy="264" r="9" fill="#34d399" />
+              <rect x="330" y="155" width="220" height="185" rx="10" fill="#10294b" stroke="#60a5fa" stroke-width="2" />
+              <rect x="355" y="180" width="80" height="55" rx="4" fill="#1e3a63" />
+              <rect x="450" y="180" width="75" height="55" rx="4" fill="#1e3a63" />
+              <path d="M355 270H525M355 300H485" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1a] via-[#060e1a]/45 to-transparent"></div>
+            <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">01 // Manufacturing</span>
+              <span class="text-xs sm:text-sm font-semibold text-white mt-0.5">ATM Assembly &amp; Testing</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Precision Spares Stores -->
+          <div class="hero-photo-tile group relative h-40 sm:h-48 rounded-xl overflow-hidden border border-slate-700/80 bg-[#0d2747]">
+            <svg class="w-full h-full object-cover opacity-85 group-hover:opacity-100" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Precision spare parts stores racks">
+              <rect width="640" height="480" fill="#0e2646" />
+              <rect x="75" y="95" width="490" height="290" rx="10" fill="#112e54" stroke="#38bdf8" stroke-width="2" />
+              <line x1="75" y1="190" x2="565" y2="190" stroke="#3b82f6" stroke-width="2.5" />
+              <line x1="75" y1="285" x2="565" y2="285" stroke="#3b82f6" stroke-width="2.5" />
+              <rect x="105" y="118" width="95" height="52" rx="4" fill="#1b3c6b" stroke="#7dd3fc" stroke-width="1.5" />
+              <rect x="220" y="118" width="95" height="52" rx="4" fill="#1b3c6b" stroke="#7dd3fc" stroke-width="1.5" />
+              <rect x="335" y="118" width="95" height="52" rx="4" fill="#1b3c6b" stroke="#7dd3fc" stroke-width="1.5" />
+              <rect x="450" y="118" width="85" height="52" rx="4" fill="#1b3c6b" stroke="#7dd3fc" stroke-width="1.5" />
+              <rect x="105" y="213" width="125" height="52" rx="4" fill="#17355e" stroke="#60a5fa" stroke-width="1.5" />
+              <rect x="250" y="213" width="125" height="52" rx="4" fill="#17355e" stroke="#60a5fa" stroke-width="1.5" />
+              <rect x="395" y="213" width="140" height="52" rx="4" fill="#17355e" stroke="#60a5fa" stroke-width="1.5" />
+              <rect x="105" y="308" width="190" height="52" rx="4" fill="#153157" stroke="#34d399" stroke-width="1.5" />
+              <rect x="315" y="308" width="220" height="52" rx="4" fill="#153157" stroke="#60a5fa" stroke-width="1.5" />
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1a] via-[#060e1a]/45 to-transparent"></div>
+            <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">02 // Central Stores</span>
+              <span class="text-xs sm:text-sm font-semibold text-white mt-0.5">Spares &amp; Serial Control</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Logistics & Reverse Dispatch -->
+          <div class="hero-photo-tile group relative h-40 sm:h-48 rounded-xl overflow-hidden border border-slate-700/80 bg-[#0b203d]">
+            <svg class="w-full h-full object-cover opacity-85 group-hover:opacity-100" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logistics dispatch and reverse return route">
+              <rect width="640" height="480" fill="#0b203d" />
+              <rect x="85" y="130" width="150" height="110" rx="8" fill="#133159" stroke="#38bdf8" stroke-width="2" />
+              <rect x="405" y="240" width="150" height="110" rx="8" fill="#133159" stroke="#34d399" stroke-width="2" />
+              <path d="M235 165H395" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6" />
+              <polygon points="395,165 381,157 381,173" fill="#38bdf8" />
+              <path d="M405 315H245" stroke="#34d399" stroke-width="3.5" stroke-dasharray="8 6" />
+              <polygon points="245,315 259,307 259,323" fill="#34d399" />
+              <circle cx="320" cy="240" r="34" fill="#0f294a" stroke="#60a5fa" stroke-width="2" />
+              <path d="M308 240H332M320 228V252" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060e1a] via-[#060e1a]/45 to-transparent"></div>
+            <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-300">03 // Logistics</span>
+              <span class="text-xs sm:text-sm font-semibold text-white mt-0.5">Forward &amp; Return Dockets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Summary Strip -->
+      <div class="relative z-10 pt-4 border-t border-slate-800/90 grid grid-cols-3 gap-4 text-left">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">DSP &amp; RET IDs</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Outbound &amp; return tracking</div>
+        </div>
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Multi-Spare</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Single &amp; bulk line items</div>
+        </div>
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">.XLSX Export</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Multi-sheet Excel reports</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: SIGN IN CARD -->
+    <div class="lg:col-span-5 xl:col-span-4 bg-white flex flex-col justify-between p-6 sm:p-10">
+      <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 uppercase tracking-wider">
+        <span>PORTAL ACCESS</span>
+        <span>ROLE VERIFIED</span>
+      </div>
+
+      <div class="w-full max-w-md mx-auto my-8">
+        <div class="mb-7">
+          <span class="inline-block font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded mb-3">
+            Authorized Sign In
+          </span>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Sign in to Portal</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+            Enter your Stores Administrator or Engineer credentials.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-5" novalidate>
+          <div id="login-error-box" class="hidden rounded-lg bg-rose-50 border border-rose-300 px-4 py-3 text-xs font-medium text-rose-800"></div>
+
+          <div>
+            <label for="login-username" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              Username
+            </label>
+            <input
+              type="text"
+              id="login-username"
+              autocomplete="username"
+              required
+              class="w-full rounded-lg border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="login-password"
+                autocomplete="current-password"
+                required
+                class="w-full rounded-lg border border-slate-300 bg-slate-50/60 focus:bg-white pl-3.5 pr-11 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700 transition-colors"
+              />
+              <button
+                type="button"
+                id="btn-toggle-login-pwd"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-lg bg-[#0b192c] hover:bg-blue-800 text-white text-sm font-semibold tracking-wide transition-colors cursor-pointer border border-slate-900"
+          >
+            Sign In
+          </button>
+        </form>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <span>ATM SPARES &amp; REVERSE LOGISTICS</span>
+        <span>SECURE ACCESS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTHENTICATED APPLICATION SHELL                                       -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-[#0b192c] text-white flex items-center justify-center shrink-0 border border-slate-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="1.5"></rect>
+                <line x1="7" y1="8.5" x2="17" y2="8.5"></line>
+                <line x1="7" y1="12.5" x2="12" y2="12.5"></line>
+                <circle cx="16.5" cy="14.5" r="1.5"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">ATM Spares &amp; Reverse Logistics Control</h1>
+                <span class="hidden sm:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-300">
+                  OPS-V2
+                </span>
+              </div>
+              <p id="header-subtitle" class="text-xs text-slate-500">Stores &amp; Reverse Logistics</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5">
+              <div class="text-left sm:text-right">
+                <div id="header-user-name" class="text-xs font-bold text-slate-900">User</div>
+                <div id="header-user-meta" class="font-mono text-[11px] text-slate-600 tabular-nums-data">Role</div>
+              </div>
+              <span id="header-role-badge" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 border border-blue-300">
+                ROLE
+              </span>
+            </div>
+
+            <button
+              type="button"
+              id="btn-logout"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Admin Navigation Bar -->
+      <div id="admin-nav-bar" class="hidden border-t border-slate-200 bg-slate-100/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav class="flex space-x-1.5 overflow-x-auto py-2" aria-label="Admin Modules">
+            <button
+              id="admin-tab-dispatches"
+              type="button"
+              data-admin-tab="dispatches"
+              class="admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-[#0b192c] text-white cursor-pointer"
+            >
+              Stores-to-Engineer Dispatch
+            </button>
+            <button
+              id="admin-tab-returns"
+              type="button"
+              data-admin-tab="returns"
+              class="admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-700 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-300 cursor-pointer"
+            >
+              Engineer Redispatch to Stores
+            </button>
+            <button
+              id="admin-tab-engineers"
+              type="button"
+              data-admin-tab="engineers"
+              class="admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-700 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-300 cursor-pointer"
+            >
+              Manage Engineers
+            </button>
+            <button
+              id="admin-tab-master"
+              type="button"
+              data-admin-tab="master"
+              class="admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-700 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-300 cursor-pointer"
+            >
+              Master Data
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+
+      <!-- =================================================================== -->
+      <!-- ENGINEER WORKSPACE: REDISPATCH TO STORES & MY ACTIVITY              -->
+      <!-- =================================================================== -->
+      <section id="engineer-workspace" class="hidden space-y-6">
+
+        <!-- Engineer Identity Strip -->
+        <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Redispatch to Stores &amp; My Activity</h2>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold uppercase bg-emerald-50 text-emerald-800 border border-emerald-300">
+                Active Operator
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+              <span>Engineer: <strong id="eng-banner-name" class="text-slate-900"></strong></span>
+              <span class="font-mono">EMP ID: <strong id="eng-banner-empid" class="text-blue-800 tabular-nums-data"></strong></span>
+              <span class="font-mono">PHONE: <strong id="eng-banner-phone" class="text-slate-900 tabular-nums-data"></strong></span>
+              <span id="eng-banner-zone" class="text-slate-500"></span>
+            </div>
+          </div>
+
+          <div class="font-mono text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-300 px-3.5 py-2.5 rounded-lg shrink-0 tabular-nums-data">
+            NEXT REDISPATCH ID: <span id="eng-next-ret-ref" class="font-bold text-blue-800"></span>
+          </div>
+        </div>
+
+        <div id="engineer-alert" class="hidden rounded-xl p-4 border"></div>
+
+        <!-- Engineer Redispatch / Return to Stores Form -->
+        <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider">Redispatch Spares to Central Stores</span>
+            <span class="font-mono text-[11px] text-slate-300"><span class="text-rose-400 font-bold">*</span> Required</span>
+          </div>
+
+          <form id="engineer-redispatch-form" class="p-5 sm:p-6 space-y-5" novalidate>
+
+            <!-- Row 1: Engineer, Employee ID, Linked Outbound Dispatch ID, ATM ID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              <div>
+                <label for="ret-field-name" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Engineer Name
+                </label>
+                <input
+                  type="text"
+                  id="ret-field-name"
+                  readonly
+                  class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm font-semibold text-slate-800 cursor-not-allowed"
+                />
+              </div>
+
+              <div>
+                <label for="ret-field-empid" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Employee ID
+                </label>
+                <input
+                  type="text"
+                  id="ret-field-empid"
+                  readonly
+                  class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3.5 py-2.5 font-mono text-sm font-semibold text-blue-800 cursor-not-allowed tabular-nums-data"
+                />
+              </div>
+
+              <div>
+                <label for="ret-linked-dispatch" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Linked Dispatch ID
+                </label>
+                <select
+                  id="ret-linked-dispatch"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="">-- Optional Dispatch ID --</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ret-atm-id" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  ATM Terminal ID <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="ret-atm-id"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </div>
+            </div>
+
+            <!-- Row 2: Bank / Region, Courier Name, Docket No, Redispatch Date -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              <div>
+                <label for="ret-bank-region" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Bank / Region <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="ret-bank-region"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                ></select>
+              </div>
+
+              <div>
+                <label for="ret-courier" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Courier Name <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="ret-courier"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                ></select>
+              </div>
+
+              <div>
+                <label for="ret-docket" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Docket / AWB No <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="ret-docket"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+                <p id="ret-docket-dup-msg" class="hidden mt-1 text-xs font-medium text-rose-700"></p>
+              </div>
+
+              <div>
+                <label for="ret-date" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Redispatch Date <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="ret-date"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+                />
+              </div>
+            </div>
+
+            <!-- Dynamic Redispatch Spare Line Items -->
+            <div class="rounded-xl border border-slate-300 bg-slate-50 overflow-hidden">
+              <div class="px-4 sm:px-5 py-3 bg-slate-200/70 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-800">Redispatch Spare Line Items</span>
+                  <span id="ret-line-summary-badge" class="px-2.5 py-0.5 rounded font-mono text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-300 tabular-nums-data">
+                    1 Part | 1 Total Unit
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="btn-add-ret-spare-row"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-800 bg-white hover:bg-blue-50 border border-blue-300 transition-colors cursor-pointer"
+                >
+                  + Add Spare Item
+                </button>
+              </div>
+
+              <div id="ret-spare-rows-container" class="p-4 sm:p-5 space-y-3"></div>
+            </div>
+
+            <!-- Row 3: Return Condition, Remarks & Submit -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-end pt-1">
+              <div>
+                <label for="ret-reason" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Return Condition <span class="text-rose-600">*</span>
+                </label>
+                <select
+                  id="ret-reason"
+                  required
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="">-- Select Condition --</option>
+                  <option value="Faulty / Defective">Faulty / Defective</option>
+                  <option value="Unused / Excess">Unused / Excess</option>
+                  <option value="Damaged in Transit">Damaged in Transit</option>
+                  <option value="Warranty Return">Warranty Return</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ret-remarks" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Remarks
+                </label>
+                <input
+                  type="text"
+                  id="ret-remarks"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  id="btn-reset-ret-form"
+                  class="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer"
+                >
+                  Clear
+                </button>
+                <button
+                  type="submit"
+                  class="flex-1 py-2.5 px-5 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-colors cursor-pointer border border-blue-800"
+                >
+                  Submit Redispatch
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- My Activity 1: Outbound Dispatches Assigned from Central Stores -->
+        <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-100/90 border-b border-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-sm font-bold text-slate-900">My Activity &mdash; Dispatches Received from Stores</h3>
+              <span id="eng-inbound-count" class="font-mono text-xs font-semibold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded tabular-nums-data">0 Shipments</span>
+            </div>
+            <div class="w-full sm:w-72">
+              <input
+                type="text"
+                id="eng-inbound-search"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse tabular-nums-data">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-300 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                  <th class="py-3 px-4 whitespace-nowrap">Dispatch ID</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Date</th>
+                  <th class="py-3 px-4 whitespace-nowrap">ATM ID</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Bank / Region</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Spare Line Items</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Courier &amp; Docket</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Delivery Status</th>
+                </tr>
+              </thead>
+              <tbody id="eng-inbound-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <div id="eng-inbound-empty" class="py-9 px-4 text-center text-sm text-slate-500">
+            No outbound store dispatches assigned to your account.
+          </div>
+        </div>
+
+        <!-- My Activity 2: Submitted Redispatches Back to Central Stores -->
+        <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-slate-100/90 border-b border-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-sm font-bold text-slate-900">My Activity &mdash; Redispatches Submitted to Stores</h3>
+              <span id="eng-ret-history-count" class="font-mono text-xs font-semibold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded tabular-nums-data">0 Returns</span>
+            </div>
+            <div class="w-full sm:w-72">
+              <input
+                type="text"
+                id="eng-ret-history-search"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+              />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse tabular-nums-data">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-300 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                  <th class="py-3 px-4 whitespace-nowrap">Redispatch ID</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Date</th>
+                  <th class="py-3 px-4 whitespace-nowrap">ATM &amp; Dispatch Ref</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Condition</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Returned Spare Items</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Courier &amp; Docket</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Receipt Status</th>
+                </tr>
+              </thead>
+              <tbody id="eng-ret-history-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+
+          <div id="eng-ret-history-empty" class="py-9 px-4 text-center text-sm text-slate-500">
+            No redispatches to stores submitted yet.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ADMIN WORKSPACE                                                     -->
+      <!-- =================================================================== -->
+      <section id="admin-workspace" class="hidden space-y-6">
+
+        <!-- ADMIN SUB-TAB 1: STORES-TO-ENGINEER DISPATCH & EXCEL EXPORT -->
+        <div id="admin-panel-dispatches" class="space-y-6">
+
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Stores-to-Engineer Dispatch &amp; Excel Export</h2>
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-300 uppercase">
+                  Outbound Ledger
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Create dispatches from Central Stores to engineers and export multi-sheet Excel reports.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="btn-export-filtered"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors cursor-pointer border border-emerald-800"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Download Excel (.xlsx)
+                <span id="admin-export-count" class="px-2 py-0.5 font-mono text-xs rounded bg-emerald-950/60 text-white tabular-nums-data">0</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-export-all"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer"
+              >
+                Export All Sheets
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-dispatch-alert" class="hidden rounded-xl p-4 border"></div>
+
+          <!-- Admin Stores-to-Engineer Dispatch Creation Form -->
+          <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+            <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider">New Dispatch from Stores to Engineer</span>
+              <span class="font-mono text-xs text-cyan-300 tabular-nums-data">
+                NEXT ID: <strong id="adm-next-dsp-ref"></strong>
+              </span>
+            </div>
+
+            <form id="admin-dispatch-form" class="p-5 sm:p-6 space-y-5" novalidate>
+
+              <!-- Row 1: Target Engineer, Employee ID, Phone Number, ATM ID -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div>
+                  <label for="adm-dsp-engineer" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Target Engineer <span class="text-rose-600">*</span>
+                  </label>
+                  <select
+                    id="adm-dsp-engineer"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  >
+                    <option value="">-- Select Engineer --</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="adm-dsp-empid" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Employee ID
+                  </label>
+                  <input
+                    type="text"
+                    id="adm-dsp-empid"
+                    readonly
+                    class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3.5 py-2.5 font-mono text-sm font-semibold text-blue-800 cursor-not-allowed tabular-nums-data"
+                  />
+                </div>
+
+                <div>
+                  <label for="adm-dsp-phone" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    id="adm-dsp-phone"
+                    readonly
+                    class="w-full rounded-lg border border-slate-300 bg-slate-100 px-3.5 py-2.5 font-mono text-sm text-slate-800 cursor-not-allowed tabular-nums-data"
+                  />
+                </div>
+
+                <div>
+                  <label for="adm-dsp-atm-id" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    ATM Terminal ID <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="adm-dsp-atm-id"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+              </div>
+
+              <!-- Row 2: Bank / Region, Courier Name, Docket No, Dispatch Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div>
+                  <label for="adm-dsp-bank-region" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Bank / Region <span class="text-rose-600">*</span>
+                  </label>
+                  <select
+                    id="adm-dsp-bank-region"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  ></select>
+                </div>
+
+                <div>
+                  <label for="adm-dsp-courier" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Courier Name <span class="text-rose-600">*</span>
+                  </label>
+                  <select
+                    id="adm-dsp-courier"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  ></select>
+                </div>
+
+                <div>
+                  <label for="adm-dsp-docket" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Docket / AWB No <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="adm-dsp-docket"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                  <p id="adm-dsp-docket-dup-msg" class="hidden mt-1 text-xs font-medium text-rose-700"></p>
+                </div>
+
+                <div>
+                  <label for="adm-dsp-date" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Dispatch Date <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="adm-dsp-date"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+                  />
+                </div>
+              </div>
+
+              <!-- Dynamic Spare Parts Line-Items Builder -->
+              <div class="rounded-xl border border-slate-300 bg-slate-50 overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-slate-200/70 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-800">Spare Line Items</span>
+                    <span id="adm-line-summary-badge" class="px-2.5 py-0.5 rounded font-mono text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-300 tabular-nums-data">
+                      1 Part | 1 Total Unit
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-add-adm-spare-row"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-800 bg-white hover:bg-blue-50 border border-blue-300 transition-colors cursor-pointer"
+                  >
+                    + Add Spare Item
+                  </button>
+                </div>
+
+                <div id="adm-spare-rows-container" class="p-4 sm:p-5 space-y-3"></div>
+              </div>
+
+              <!-- Row 3: Remarks + Submit -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-end pt-1">
+                <div class="lg:col-span-2">
+                  <label for="adm-dsp-remarks" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Remarks
+                  </label>
+                  <input
+                    type="text"
+                    id="adm-dsp-remarks"
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    id="btn-reset-adm-form"
+                    class="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="submit"
+                    class="flex-1 py-2.5 px-5 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-colors cursor-pointer border border-blue-800"
+                  >
+                    Create Dispatch
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums-data">
+            <div class="bg-white border border-slate-300 border-t-4 border-t-[#0b192c] rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Outbound Shipments</div>
+              <div id="kpi-total" class="mt-2 font-mono text-2xl font-bold text-slate-900">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-amber-600 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Dispatched / In Transit</div>
+              <div id="kpi-pending" class="mt-2 font-mono text-2xl font-bold text-amber-700">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-emerald-600 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Delivered</div>
+              <div id="kpi-delivered" class="mt-2 font-mono text-2xl font-bold text-emerald-700">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-blue-700 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Dispatched Units</div>
+              <div id="kpi-qty" class="mt-2 font-mono text-2xl font-bold text-blue-800">0</div>
+            </div>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+              <div class="lg:col-span-3">
+                <label for="adm-filter-search" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Search ID / ATM / Docket / Serial
+                </label>
+                <input
+                  type="text"
+                  id="adm-filter-search"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="adm-filter-engineer" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Engineer
+                </label>
+                <select
+                  id="adm-filter-engineer"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="ALL">All Engineers</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="adm-filter-bank" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Bank / Region
+                </label>
+                <select
+                  id="adm-filter-bank"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="ALL">All Banks / Regions</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label for="adm-filter-status" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Status
+                </label>
+                <select
+                  id="adm-filter-status"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="ALL">All Statuses</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="In Transit">In Transit</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+                <div>
+                  <label for="adm-filter-from" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">From</label>
+                  <input
+                    type="date"
+                    id="adm-filter-from"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-mono text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+                  />
+                </div>
+                <div>
+                  <label for="adm-filter-to" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">To</label>
+                  <input
+                    type="date"
+                    id="adm-filter-to"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-mono text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-slate-200 text-xs">
+              <span id="adm-filter-info" class="font-mono text-slate-600 tabular-nums-data">0 shipment records</span>
+              <button
+                type="button"
+                id="btn-reset-adm-filters"
+                class="font-mono font-semibold text-blue-800 hover:underline cursor-pointer"
+              >
+                RESET FILTERS
+              </button>
+            </div>
+          </div>
+
+          <!-- Dispatches Table -->
+          <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse tabular-nums-data">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-300 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                    <th class="py-3 px-4 whitespace-nowrap">Dispatch ID &amp; Time</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Engineer &amp; Contact</th>
+                    <th class="py-3 px-4 whitespace-nowrap">ATM ID</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Bank / Region</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Spare Line Items</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Courier &amp; Docket</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Dispatch Date</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Status</th>
+                    <th class="py-3 px-4 text-right whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-dispatches-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+              </table>
+            </div>
+
+            <div id="adm-dispatches-empty" class="py-12 px-4 text-center">
+              <p class="text-sm font-semibold text-slate-800">No outbound dispatch records</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ADMIN SUB-TAB 2: ENGINEER REDISPATCH TO STORES -->
+        <div id="admin-panel-returns" class="hidden space-y-6">
+
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Engineer Redispatches to Central Stores</h2>
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300 uppercase">
+                  Reverse Ledger
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Review and update receipt status for spares redispatched by engineers back to stores.</p>
+            </div>
+            <button
+              type="button"
+              id="btn-export-returns-tab"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors cursor-pointer border border-emerald-800"
+            >
+              Download Excel (.xlsx)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums-data">
+            <div class="bg-white border border-slate-300 border-t-4 border-t-[#0b192c] rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Redispatches</div>
+              <div id="ret-kpi-total" class="mt-2 font-mono text-2xl font-bold text-slate-900">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-amber-600 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">In Transit to Stores</div>
+              <div id="ret-kpi-pending" class="mt-2 font-mono text-2xl font-bold text-amber-700">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-emerald-600 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Received at Stores</div>
+              <div id="ret-kpi-received" class="mt-2 font-mono text-2xl font-bold text-emerald-700">0</div>
+            </div>
+            <div class="bg-white border border-slate-300 border-t-4 border-t-blue-700 rounded-xl p-4 sm:p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">Returned Units</div>
+              <div id="ret-kpi-qty" class="mt-2 font-mono text-2xl font-bold text-blue-800">0</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-end">
+              <div>
+                <label for="ret-filter-search" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Search RET ID / Engineer / ATM / Serial
+                </label>
+                <input
+                  type="text"
+                  id="ret-filter-search"
+                  class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </div>
+
+              <div>
+                <label for="ret-filter-status" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+                  Receipt Status
+                </label>
+                <select
+                  id="ret-filter-status"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                >
+                  <option value="ALL">All Statuses</option>
+                  <option value="Redispatched">Redispatched</option>
+                  <option value="In Transit to Stores">In Transit to Stores</option>
+                  <option value="Received at Stores">Received at Stores</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between md:justify-end gap-3">
+                <span id="ret-filter-info" class="font-mono text-xs text-slate-600 tabular-nums-data">0 return records</span>
+                <button
+                  type="button"
+                  id="btn-reset-ret-filters"
+                  class="font-mono text-xs font-semibold text-blue-800 hover:underline cursor-pointer"
+                >
+                  RESET
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse tabular-nums-data">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-300 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                    <th class="py-3 px-4 whitespace-nowrap">Redispatch ID &amp; Time</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Engineer &amp; Contact</th>
+                    <th class="py-3 px-4 whitespace-nowrap">ATM &amp; Dispatch Ref</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Condition</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Returned Spare Items</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Courier &amp; Docket</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Date</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Receipt Status</th>
+                    <th class="py-3 px-4 text-right whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-returns-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+              </table>
+            </div>
+
+            <div id="adm-returns-empty" class="py-12 px-4 text-center">
+              <p class="text-sm font-semibold text-slate-800">No engineer redispatches to stores</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ADMIN SUB-TAB 3: MANAGE ENGINEERS -->
+        <div id="admin-panel-engineers" class="hidden space-y-6">
+
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Manage Engineer Accounts</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Create and manage engineer login accounts, Employee IDs, and contact numbers.</p>
+          </div>
+
+          <div id="user-mgmt-alert" class="hidden rounded-xl p-4 border"></div>
+
+          <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+            <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider">Create Engineer Account</h3>
+            </div>
+
+            <form id="create-engineer-form" class="p-5 sm:p-6 space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label for="new-eng-fullname" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Full Name <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="new-eng-fullname"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-eng-empid" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Employee ID <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="new-eng-empid"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-eng-phone" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Phone Number <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="new-eng-phone"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-eng-username" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Username <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="new-eng-username"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 lowercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-eng-password" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Password <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="new-eng-password"
+                    required
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-eng-region" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Region / Zone
+                  </label>
+                  <input
+                    type="text"
+                    id="new-eng-region"
+                    class="w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 transition-colors cursor-pointer border border-blue-800"
+                >
+                  Create Engineer
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-100/90 border-b border-slate-300 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Engineer Accounts</h3>
+              <span id="eng-accounts-count" class="font-mono text-xs font-semibold text-slate-700 bg-white border border-slate-300 px-2.5 py-1 rounded tabular-nums-data">0 Accounts</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse tabular-nums-data">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-300 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                    <th class="py-3 px-4 whitespace-nowrap">Employee ID</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Full Name</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Phone Number</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Username &amp; Zone</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Password</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Status</th>
+                    <th class="py-3 px-4 text-right whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="eng-accounts-tbody" class="divide-y divide-slate-200 text-sm"></tbody>
+              </table>
+            </div>
+
+            <div id="eng-accounts-empty" class="py-10 px-4 text-center text-sm text-slate-500">
+              No engineer accounts created yet.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ADMIN SUB-TAB 4: MASTER DATA -->
+        <div id="admin-panel-master" class="hidden space-y-6">
+
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Master Data</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Maintain standardized Banks/Regions, Spare Parts, and Courier Partners.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white border border-slate-300 rounded-xl overflow-hidden flex flex-col">
+              <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800">
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider">Banks / Regions</h3>
+              </div>
+              <form data-master-form="banks" class="master-add-form p-4 border-b border-slate-200 flex gap-2 bg-slate-50/60">
+                <input
+                  type="text"
+                  id="input-master-banks"
+                  required
+                  class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#0b192c] hover:bg-blue-800 text-white font-mono text-xs font-semibold cursor-pointer">
+                  ADD
+                </button>
+              </form>
+              <ul id="list-master-banks" class="divide-y divide-slate-200 text-sm max-h-80 overflow-y-auto"></ul>
+            </div>
+
+            <div class="bg-white border border-slate-300 rounded-xl overflow-hidden flex flex-col">
+              <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800">
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider">Spare Parts</h3>
+              </div>
+              <form data-master-form="parts" class="master-add-form p-4 border-b border-slate-200 flex gap-2 bg-slate-50/60">
+                <input
+                  type="text"
+                  id="input-master-parts"
+                  required
+                  class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#0b192c] hover:bg-blue-800 text-white font-mono text-xs font-semibold cursor-pointer">
+                  ADD
+                </button>
+              </form>
+              <ul id="list-master-parts" class="divide-y divide-slate-200 text-sm max-h-80 overflow-y-auto"></ul>
+            </div>
+
+            <div class="bg-white border border-slate-300 rounded-xl overflow-hidden flex flex-col">
+              <div class="px-5 py-3 bg-[#0b192c] text-white border-b border-slate-800">
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-wider">Courier Partners</h3>
+              </div>
+              <form data-master-form="couriers" class="master-add-form p-4 border-b border-slate-200 flex gap-2 bg-slate-50/60">
+                <input
+                  type="text"
+                  id="input-master-couriers"
+                  required
+                  class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+                <button type="submit" class="px-3.5 py-2 rounded-lg bg-[#0b192c] hover:bg-blue-800 text-white font-mono text-xs font-semibold cursor-pointer">
+                  ADD
+                </button>
+              </form>
+              <ul id="list-master-couriers" class="divide-y divide-slate-200 text-sm max-h-80 overflow-y-auto"></ul>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DIALOG                                                          -->
+  <!-- ===================================================================== -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden bg-slate-950/50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-300 rounded-xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modal-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="modal-description" class="text-sm text-slate-600"></p>
+
+      <div id="modal-input-wrapper" class="hidden">
+        <label for="modal-text-input" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+          New Password
+        </label>
+        <input
+          type="text"
+          id="modal-text-input"
+          class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+        />
+      </div>
+
+      <div id="modal-edit-engineer-wrapper" class="hidden space-y-3">
+        <div>
+          <label for="edit-eng-empid" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Employee ID <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="edit-eng-empid"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+          />
+        </div>
+        <div>
+          <label for="edit-eng-fullname" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Full Name <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="edit-eng-fullname"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+          />
+        </div>
+        <div>
+          <label for="edit-eng-phone" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Phone Number <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="tel"
+            id="edit-eng-phone"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+          />
+        </div>
+        <div>
+          <label for="edit-eng-region" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+            Region / Zone
+          </label>
+          <input
+            type="text"
+            id="edit-eng-region"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          type="button"
+          id="modal-cancel-btn"
+          class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          id="modal-submit-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 cursor-pointer"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#0b192c] text-white px-4 py-3 rounded-lg shadow-lg border border-slate-700 flex items-center gap-3 text-xs sm:text-sm"
+  >
+    <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // =====================================================================
+      // VERSIONED STORAGE SCHEMA & CONSTANTS
+      // =====================================================================
+      const STORAGE_KEY = 'atm_spares_portal_v2';
+      const SESSION_KEY = 'atm_spares_portal_v2_session';
+
+      const ADMIN_CREDENTIALS = Object.freeze({
+        username: 'storesadmin',
+        password: 'Admin@12345',
+        fullName: 'Stores Administrator',
+        role: 'ADMIN',
+        employeeId: 'ADM-001',
+        phone: '-',
+        region: 'Central Stores'
+      });
+
+      const INITIAL_MASTER = Object.freeze({
+        banks: [
+          'State Bank of India',
+          'Punjab National Bank',
+          'Bank of Baroda',
+          'Canara Bank',
+          'Union Bank of India'
+        ],
+        parts: [
+          'Cash Dispenser Pick Module',
+          'Presenter Assembly',
+          'Motorized Card Reader',
+          'EPP PIN Pad',
+          'Thermal Receipt Printer',
+          'Cash Cassette',
+          'Mainboard / PC Core',
+          'SMPS Power Supply'
+        ],
+        couriers: [
+          'DTDC',
+          'Blue Dart',
+          'Delhivery',
+          'Trackon',
+          'India Post Speed Post',
+          'Hand Delivery'
+        ]
+      });
+
+      function createEmptyStore() {
+        return {
+          dispatches: [],
+          returns: [],
+          engineers: [],
+          master: {
+            banks: [...INITIAL_MASTER.banks],
+            parts: [...INITIAL_MASTER.parts],
+            couriers: [...INITIAL_MASTER.couriers]
+          }
+        };
+      }
+
+      let store = createEmptyStore();
+      let currentUser = null;
+      let modalConfirmCallback = null;
+      let revealedPasswords = new Set();
+      let toastTimer = null;
+
+      // =====================================================================
+      // SAFE STORAGE & HELPERS
+      // =====================================================================
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            store = createEmptyStore();
+            saveStore();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          const fallback = createEmptyStore();
+          store = {
+            dispatches: Array.isArray(parsed.dispatches) ? parsed.dispatches : [],
+            returns: Array.isArray(parsed.returns) ? parsed.returns : [],
+            engineers: Array.isArray(parsed.engineers) ? parsed.engineers : [],
+            master: {
+              banks: Array.isArray(parsed.master && parsed.master.banks) ? parsed.master.banks : [...fallback.master.banks],
+              parts: Array.isArray(parsed.master && parsed.master.parts) ? parsed.master.parts : [...fallback.master.parts],
+              couriers: Array.isArray(parsed.master && parsed.master.couriers) ? parsed.master.couriers : [...fallback.master.couriers]
+            }
+          };
+        } catch {
+          store = createEmptyStore();
+        }
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch {
+          showToast('Storage quota or browser restriction prevented saving', true);
+        }
+      }
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return '-';
+        try {
+          const dt = new Date(iso);
+          if (isNaN(dt.getTime())) return iso;
+          return dt.toLocaleString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          });
+        } catch {
+          return iso;
+        }
+      }
+
+      function showToast(message, isError) {
+        const banner = byId('toast-banner');
+        const text = byId('toast-text');
+        const dot = byId('toast-dot');
+        if (!banner || !text || !dot) return;
+
+        text.textContent = message;
+        dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+        banner.classList.remove('hidden');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3000);
+      }
+
+      function showAlert(boxId, type, title, message) {
+        const box = byId(boxId);
+        if (!box) return;
+        box.classList.remove(
+          'hidden',
+          'bg-emerald-50', 'border-emerald-300', 'text-emerald-900',
+          'bg-rose-50', 'border-rose-300', 'text-rose-900'
+        );
+        if (type === 'success') {
+          box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        } else {
+          box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+        }
+        box.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs sm:text-sm font-bold">${escapeHtml(title)}</div>
+              <div class="text-xs mt-0.5 opacity-90">${escapeHtml(message)}</div>
+            </div>
+            <button type="button" data-close-alert="${escapeHtml(boxId)}" class="text-xs font-semibold opacity-75 hover:opacity-100 cursor-pointer">
+              Close
+            </button>
+          </div>
+        `;
+      }
+
+      function hideAlert(boxId) {
+        const box = byId(boxId);
+        if (box) box.classList.add('hidden');
+      }
+
+      // =====================================================================
+      // ID GENERATORS & RECORD NORMALIZERS
+      // =====================================================================
+      function nextDispatchId() {
+        const prefix = `DSP-${new Date().getFullYear()}-`;
+        let maxNum = 0;
+        store.dispatches.forEach(d => {
+          if (typeof d.dispatchId === 'string' && d.dispatchId.startsWith(prefix)) {
+            const n = parseInt(d.dispatchId.slice(prefix.length), 10);
+            if (!isNaN(n) && n > maxNum) maxNum = n;
+          }
+        });
+        return `${prefix}${String(maxNum + 1).padStart(4, '0')}`;
+      }
+
+      function nextRedispatchId() {
+        const prefix = `RET-${new Date().getFullYear()}-`;
+        let maxNum = 0;
+        store.returns.forEach(r => {
+          if (typeof r.redispatchId === 'string' && r.redispatchId.startsWith(prefix)) {
+            const n = parseInt(r.redispatchId.slice(prefix.length), 10);
+            if (!isNaN(n) && n > maxNum) maxNum = n;
+          }
+        });
+        return `${prefix}${String(maxNum + 1).padStart(4, '0')}`;
+      }
+
+      function getLineItems(record) {
+        if (record && Array.isArray(record.items) && record.items.length > 0) {
+          return record.items.map(it => ({
+            partName: it.partName || '',
+            serialNumber: it.serialNumber || '',
+            qty: Number(it.qty) > 0 ? Number(it.qty) : 1
+          }));
+        }
+        return [];
+      }
+
+      function getTotalUnits(record) {
+        return getLineItems(record).reduce((sum, it) => sum + it.qty, 0);
+      }
+
+      function findDuplicateDocket(docket) {
+        const norm = String(docket || '').trim().toUpperCase();
+        if (!norm) return null;
+
+        const dspMatch = store.dispatches.find(d => String(d.docketNo || '').trim().toUpperCase() === norm);
+        if (dspMatch) return dspMatch.dispatchId;
+
+        const retMatch = store.returns.find(r => String(r.docketNo || '').trim().toUpperCase() === norm);
+        if (retMatch) return retMatch.redispatchId;
+
+        return null;
+      }
+
+      // =====================================================================
+      // AUTHENTICATION & SESSION
+      // =====================================================================
+      function toggleLoginPassword() {
+        const input = byId('login-password');
+        if (!input) return;
+        input.type = input.type === 'password' ? 'text' : 'password';
+      }
+
+      function handleLoginSubmit(e) {
+        e.preventDefault();
+        const username = (byId('login-username').value || '').trim();
+        const password = byId('login-password').value || '';
+        const errBox = byId('login-error-box');
+
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+
+        if (!username || !password) {
+          errBox.textContent = 'Username and password are required.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+          currentUser = {
+            username: ADMIN_CREDENTIALS.username,
+            fullName: ADMIN_CREDENTIALS.fullName,
+            role: 'ADMIN',
+            employeeId: ADMIN_CREDENTIALS.employeeId,
+            phone: ADMIN_CREDENTIALS.phone,
+            region: ADMIN_CREDENTIALS.region
+          };
+          try {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: currentUser.username, role: 'ADMIN' }));
+          } catch {}
+          openWorkspace();
+          return;
+        }
+
+        const eng = store.engineers.find(
+          u => String(u.username || '').toLowerCase() === username.toLowerCase() && u.password === password
+        );
+
+        if (eng) {
+          if (eng.active !== true) {
+            errBox.textContent = 'This engineer account is disabled.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          currentUser = {
+            id: eng.id,
+            username: eng.username,
+            fullName: eng.fullName,
+            role: 'ENGINEER',
+            employeeId: eng.employeeId || '',
+            phone: eng.phone || '',
+            region: eng.region || ''
+          };
+          try {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: eng.username, role: 'ENGINEER' }));
+          } catch {}
+          openWorkspace();
+          return;
+        }
+
+        errBox.textContent = 'Invalid username or password.';
+        errBox.classList.remove('hidden');
+      }
+
+      function handleLogout() {
+        currentUser = null;
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+        } catch {}
+        byId('login-form').reset();
+        byId('login-password').type = 'password';
+        byId('login-error-box').classList.add('hidden');
+        byId('app-shell').classList.add('hidden');
+        byId('login-screen').classList.remove('hidden');
+      }
+
+      function restoreSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          if (!raw) return;
+          const sess = JSON.parse(raw);
+          if (!sess || !sess.role) return;
+
+          if (sess.role === 'ADMIN' && sess.username === ADMIN_CREDENTIALS.username) {
+            currentUser = {
+              username: ADMIN_CREDENTIALS.username,
+              fullName: ADMIN_CREDENTIALS.fullName,
+              role: 'ADMIN',
+              employeeId: ADMIN_CREDENTIALS.employeeId,
+              phone: ADMIN_CREDENTIALS.phone,
+              region: ADMIN_CREDENTIALS.region
+            };
+            openWorkspace();
+            return;
+          }
+
+          if (sess.role === 'ENGINEER') {
+            const eng = store.engineers.find(
+              u => String(u.username || '').toLowerCase() === String(sess.username || '').toLowerCase() && u.active === true
+            );
+            if (eng) {
+              currentUser = {
+                id: eng.id,
+                username: eng.username,
+                fullName: eng.fullName,
+                role: 'ENGINEER',
+                employeeId: eng.employeeId || '',
+                phone: eng.phone || '',
+                region: eng.region || ''
+              };
+              openWorkspace();
+            }
+          }
+        } catch {}
+      }
+
+      function openWorkspace() {
+        byId('login-screen').classList.add('hidden');
+        byId('app-shell').classList.remove('hidden');
+        byId('header-user-name').textContent = currentUser.fullName;
+
+        if (currentUser.role === 'ADMIN') {
+          byId('header-subtitle').textContent = 'Central Stores Administration';
+          byId('header-user-meta').textContent = `@${currentUser.username}`;
+          byId('header-role-badge').textContent = 'ADMIN';
+          byId('header-role-badge').className = 'px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-[#0b192c] text-white';
+
+          byId('admin-nav-bar').classList.remove('hidden');
+          byId('engineer-workspace').classList.add('hidden');
+          byId('admin-workspace').classList.remove('hidden');
+          switchAdminTab('dispatches');
+        } else {
+          byId('header-subtitle').textContent = 'Field Engineer Reverse Logistics';
+          const empTxt = currentUser.employeeId || `@${currentUser.username}`;
+          const phTxt = currentUser.phone ? ` | ${currentUser.phone}` : '';
+          byId('header-user-meta').textContent = `${empTxt}${phTxt}`;
+          byId('header-role-badge').textContent = 'ENGINEER';
+          byId('header-role-badge').className = 'px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 border border-blue-300';
+
+          byId('admin-nav-bar').classList.add('hidden');
+          byId('admin-workspace').classList.add('hidden');
+          byId('engineer-workspace').classList.remove('hidden');
+          initEngineerWorkspace();
+        }
+      }
+
+      // =====================================================================
+      // DYNAMIC SPARE LINE ITEMS BUILDER (REUSABLE FOR ADMIN & ENGINEER)
+      // =====================================================================
+      function buildPartSelectOptions(selectedValue) {
+        const opts = ['<option value="">-- Select Spare Part --</option>'];
+        store.master.parts.forEach(part => {
+          const sel = part === selectedValue ? ' selected' : '';
+          opts.push(`<option value="${escapeHtml(part)}"${sel}>${escapeHtml(part)}</option>`);
+        });
+        return opts.join('');
+      }
+
+      function addLineRow(containerId, badgeId, preset) {
+        const container = byId(containerId);
+        if (!container) return;
+
+        const row = document.createElement('div');
+        row.className = 'spare-line-row bg-white border border-slate-300 rounded-lg p-3.5 grid grid-cols-1 md:grid-cols-12 gap-3 items-end';
+        const initialQty = preset && Number(preset.qty) > 0 ? Number(preset.qty) : 1;
+        const initialSerial = preset && preset.serialNumber ? preset.serialNumber : '';
+        const initialPart = preset && preset.partName ? preset.partName : '';
+
+        row.innerHTML = `
+          <div class="md:col-span-5">
+            <label class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+              <span class="line-index-tag text-blue-800 font-bold">#1</span> Spare Part Name <span class="text-rose-600">*</span>
+            </label>
+            <select required class="line-part-select w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700">
+              ${buildPartSelectOptions(initialPart)}
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+              Serial Number <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              required
+              value="${escapeHtml(initialSerial)}"
+              class="line-serial-input w-full rounded-lg border border-slate-300 bg-slate-50/40 focus:bg-white px-3 py-2 font-mono text-sm text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-blue-700"
+            />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">
+              Quantity <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="number"
+              min="1"
+              max="999"
+              required
+              value="${initialQty}"
+              class="line-qty-input w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 tabular-nums-data"
+            />
+          </div>
+          <div class="md:col-span-1 flex justify-end">
+            <button
+              type="button"
+              aria-label="Remove spare item"
+              class="line-remove-btn w-full md:w-auto px-3 py-2 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+        `;
+
+        container.appendChild(row);
+        recalculateLineRows(containerId, badgeId);
+      }
+
+      function recalculateLineRows(containerId, badgeId) {
+        const container = byId(containerId);
+        if (!container) return;
+
+        const rows = Array.from(container.querySelectorAll('.spare-line-row'));
+        const singleRow = rows.length <= 1;
+        let totalUnits = 0;
+
+        rows.forEach((row, index) => {
+          const tag = row.querySelector('.line-index-tag');
+          if (tag) tag.textContent = `#${index + 1}`;
+
+          const removeBtn = row.querySelector('.line-remove-btn');
+          if (removeBtn) removeBtn.disabled = singleRow;
+
+          const qtyInput = row.querySelector('.line-qty-input');
+          const parsedQty = parseInt(qtyInput ? qtyInput.value : '0', 10);
+          if (!isNaN(parsedQty) && parsedQty > 0) {
+            totalUnits += parsedQty;
+          }
+        });
+
+        const badge = byId(badgeId);
+        if (badge) {
+          const pCount = rows.length;
+          badge.textContent = `${pCount} ${pCount === 1 ? 'Part' : 'Parts'} | ${totalUnits} Total ${totalUnits === 1 ? 'Unit' : 'Units'}`;
+        }
+      }
+
+      function validateAndExtractLineItems(containerId) {
+        const container = byId(containerId);
+        const rows = container ? Array.from(container.querySelectorAll('.spare-line-row')) : [];
+        if (rows.length === 0) {
+          return { error: 'At least one spare line item is required.' };
+        }
+
+        const items = [];
+        const serialSet = new Set();
+
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          const partName = (row.querySelector('.line-part-select').value || '').trim();
+          const serialNumber = (row.querySelector('.line-serial-input').value || '').trim().toUpperCase();
+          const qty = parseInt(row.querySelector('.line-qty-input').value, 10);
+
+          if (!partName || !serialNumber || isNaN(qty) || qty < 1) {
+            return { error: `Line #${i + 1} requires a Spare Part, Serial Number, and Quantity of at least 1.` };
+          }
+          if (serialSet.has(serialNumber)) {
+            return { error: `Duplicate serial number "${serialNumber}" found within the same shipment.` };
+          }
+          serialSet.add(serialNumber);
+          items.push({ partName, serialNumber, qty });
+        }
+
+        return { items };
+      }
+
+      function renderItemsCell(record) {
+        const items = getLineItems(record);
+        const units = getTotalUnits(record);
+        const header = items.length > 1
+          ? `<div class="mb-1 inline-block px-2 py-0.5 rounded font-mono text-[10px] font-semibold bg-slate-100 text-slate-800 border border-slate-300">${items.length} ITEMS &bull; ${units} UNITS</div>`
+          : '';
+        const list = items.map(it => `
+          <div class="flex flex-wrap items-center gap-1.5 py-0.5 text-xs">
+            <span class="font-medium text-slate-900">${escapeHtml(it.partName)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[11px] text-slate-700">SN: ${escapeHtml(it.serialNumber)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-300 font-mono text-[11px] font-semibold text-blue-800">QTY: ${it.qty}</span>
+          </div>
+        `).join('');
+        return `${header}<div>${list}</div>`;
+      }
+
+      function renderStatusBadge(status) {
+        if (status === 'Delivered' || status === 'Received at Stores') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${escapeHtml(status)}</span>`;
+        }
+        if (status === 'In Transit' || status === 'In Transit to Stores') {
+          return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${escapeHtml(status)}</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-300"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>${escapeHtml(status)}</span>`;
+      }
+
+      function statusSelectClass(status) {
+        if (status === 'Delivered' || status === 'Received at Stores') return 'bg-emerald-50 text-emerald-800 border-emerald-300';
+        if (status === 'In Transit' || status === 'In Transit to Stores') return 'bg-amber-50 text-amber-800 border-amber-300';
+        return 'bg-blue-50 text-blue-800 border-blue-300';
+      }
+
+      // =====================================================================
+      // ENGINEER WORKSPACE LOGIC
+      // =====================================================================
+      function initEngineerWorkspace() {
+        byId('eng-banner-name').textContent = currentUser.fullName;
+        byId('eng-banner-empid').textContent = currentUser.employeeId || '-';
+        byId('eng-banner-phone').textContent = currentUser.phone || '-';
+        byId('eng-banner-zone').textContent = currentUser.region ? `| Zone: ${currentUser.region}` : '';
+        byId('eng-next-ret-ref').textContent = nextRedispatchId();
+
+        byId('ret-field-name').value = currentUser.fullName;
+        byId('ret-field-empid').value = currentUser.employeeId || '-';
+
+        populateEngineerFormSelects();
+        resetEngineerRedispatchForm(true);
+        renderEngineerInbound();
+        renderEngineerReturns();
+      }
+
+      function populateEngineerFormSelects() {
+        const linkedSel = byId('ret-linked-dispatch');
+        const myDispatches = store.dispatches.filter(
+          d => String(d.engineerUsername || '').toLowerCase() === String(currentUser.username || '').toLowerCase()
+        );
+        linkedSel.innerHTML = '<option value="">-- Optional Dispatch ID --</option>' +
+          myDispatches.map(d => `<option value="${escapeHtml(d.dispatchId)}">${escapeHtml(d.dispatchId)} (${escapeHtml(d.atmId)})</option>`).join('');
+
+        byId('ret-bank-region').innerHTML = '<option value="">-- Select Bank / Region --</option>' +
+          store.master.banks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+
+        byId('ret-courier').innerHTML = '<option value="">-- Select Courier --</option>' +
+          store.master.couriers.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      }
+
+      function handleLinkedDispatchSelect() {
+        const dspId = byId('ret-linked-dispatch').value;
+        if (!dspId) return;
+        const found = store.dispatches.find(d => d.dispatchId === dspId);
+        if (!found) return;
+
+        if (found.atmId && !byId('ret-atm-id').value.trim()) {
+          byId('ret-atm-id').value = found.atmId;
+        }
+        if (found.bankRegion && store.master.banks.includes(found.bankRegion)) {
+          byId('ret-bank-region').value = found.bankRegion;
+        }
+      }
+
+      function validateEngineerDocketField() {
+        const docketVal = (byId('ret-docket').value || '').trim();
+        const msgEl = byId('ret-docket-dup-msg');
+        const existingId = findDuplicateDocket(docketVal);
+        if (existingId) {
+          msgEl.textContent = `Docket already exists under ${existingId}.`;
+          msgEl.classList.remove('hidden');
+          return true;
+        }
+        msgEl.classList.add('hidden');
+        msgEl.textContent = '';
+        return false;
+      }
+
+      function resetEngineerRedispatchForm(clearAlertBox) {
+        byId('engineer-redispatch-form').reset();
+        byId('ret-field-name').value = currentUser.fullName;
+        byId('ret-field-empid').value = currentUser.employeeId || '-';
+        byId('ret-date').value = getTodayISO();
+        byId('ret-docket-dup-msg').classList.add('hidden');
+
+        const container = byId('ret-spare-rows-container');
+        container.innerHTML = '';
+        addLineRow('ret-spare-rows-container', 'ret-line-summary-badge');
+
+        if (clearAlertBox) hideAlert('engineer-alert');
+      }
+
+      function handleEngineerRedispatchSubmit(e) {
+        e.preventDefault();
+
+        const linkedDispatchId = (byId('ret-linked-dispatch').value || '').trim();
+        const atmId = (byId('ret-atm-id').value || '').trim().toUpperCase();
+        const bankRegion = byId('ret-bank-region').value;
+        const courierName = byId('ret-courier').value;
+        const docketNo = (byId('ret-docket').value || '').trim().toUpperCase();
+        const redispatchDate = byId('ret-date').value;
+        const returnCondition = byId('ret-reason').value;
+        const remarks = (byId('ret-remarks').value || '').trim();
+
+        if (!atmId || !bankRegion || !courierName || !docketNo || !redispatchDate || !returnCondition) {
+          showAlert('engineer-alert', 'error', 'Missing Required Fields', 'Complete all required redispatch fields before submitting.');
+          return;
+        }
+
+        const dupRef = findDuplicateDocket(docketNo);
+        if (dupRef) {
+          showAlert('engineer-alert', 'error', 'Duplicate Docket / AWB', `Docket "${docketNo}" is already recorded under ${dupRef}.`);
+          return;
+        }
+
+        const lineRes = validateAndExtractLineItems('ret-spare-rows-container');
+        if (lineRes.error) {
+          showAlert('engineer-alert', 'error', 'Invalid Spare Line Items', lineRes.error);
+          return;
+        }
+
+        const redispatchId = nextRedispatchId();
+        const record = {
+          redispatchId,
+          linkedDispatchId,
+          submittedAt: new Date().toISOString(),
+          redispatchDate,
+          engineerUsername: currentUser.username,
+          engineerName: currentUser.fullName,
+          employeeId: currentUser.employeeId || '',
+          engineerPhone: currentUser.phone || '',
+          atmId,
+          bankRegion,
+          returnCondition,
+          items: lineRes.items,
+          courierName,
+          docketNo,
+          status: 'Redispatched',
+          remarks
+        };
+
+        store.returns.unshift(record);
+        saveStore();
+
+        const units = getTotalUnits(record);
+        showAlert(
+          'engineer-alert',
+          'success',
+          `Redispatch Created (${redispatchId})`,
+          `${record.items.length} spare item(s) (${units} unit(s)) logged for return to Central Stores under docket ${docketNo}.`
+        );
+
+        byId('eng-next-ret-ref').textContent = nextRedispatchId();
+        resetEngineerRedispatchForm(false);
+        renderEngineerReturns();
+        showToast(`Logged ${redispatchId}`);
+      }
+
+      function renderEngineerInbound() {
+        const q = (byId('eng-inbound-search').value || '').trim().toLowerCase();
+        const rows = store.dispatches.filter(d => {
+          if (String(d.engineerUsername || '').toLowerCase() !== String(currentUser.username || '').toLowerCase()) return false;
+          if (!q) return true;
+          const itemsTxt = getLineItems(d).map(i => `${i.partName} ${i.serialNumber}`).join(' ');
+          return [d.dispatchId, d.atmId, d.bankRegion, d.courierName, d.docketNo, itemsTxt].join(' ').toLowerCase().includes(q);
+        });
+
+        const tbody = byId('eng-inbound-tbody');
+        const empty = byId('eng-inbound-empty');
+        byId('eng-inbound-count').textContent = `${rows.length} ${rows.length === 1 ? 'Shipment' : 'Shipments'}`;
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tbody.innerHTML = rows.map(d => `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-xs font-bold text-blue-800">${escapeHtml(d.dispatchId)}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-xs text-slate-700">${escapeHtml(d.dispatchDate)}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-xs font-bold text-slate-900">${escapeHtml(d.atmId)}</td>
+            <td class="py-3 px-4 text-xs text-slate-700">${escapeHtml(d.bankRegion)}</td>
+            <td class="py-3 px-4 min-w-[240px]">${renderItemsCell(d)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-800">${escapeHtml(d.courierName)}</div>
+              <div class="font-mono text-[11px] text-slate-600">${escapeHtml(d.docketNo)}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">${renderStatusBadge(d.status)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderEngineerReturns() {
+        const q = (byId('eng-ret-history-search').value || '').trim().toLowerCase();
+        const rows = store.returns.filter(r => {
+          if (String(r.engineerUsername || '').toLowerCase() !== String(currentUser.username || '').toLowerCase()) return false;
+          if (!q) return true;
+          const itemsTxt = getLineItems(r).map(i => `${i.partName} ${i.serialNumber}`).join(' ');
+          return [r.redispatchId, r.linkedDispatchId, r.atmId, r.returnCondition, r.courierName, r.docketNo, itemsTxt].join(' ').toLowerCase().includes(q);
+        });
+
+        const tbody = byId('eng-ret-history-tbody');
+        const empty = byId('eng-ret-history-empty');
+        byId('eng-ret-history-count').textContent = `${rows.length} ${rows.length === 1 ? 'Return' : 'Returns'}`;
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tbody.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-xs font-bold text-amber-800">${escapeHtml(r.redispatchId)}</td>
+            <td class="py-3 px-4 whitespace-nowrap font-mono text-xs text-slate-700">${escapeHtml(r.redispatchDate)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-mono text-xs font-bold text-slate-900">${escapeHtml(r.atmId)}</div>
+              ${r.linkedDispatchId ? `<div class="font-mono text-[11px] text-blue-800 mt-0.5">Ref: ${escapeHtml(r.linkedDispatchId)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 text-xs font-medium text-slate-800">${escapeHtml(r.returnCondition)}</td>
+            <td class="py-3 px-4 min-w-[240px]">${renderItemsCell(r)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-800">${escapeHtml(r.courierName)}</div>
+              <div class="font-mono text-[11px] text-slate-600">${escapeHtml(r.docketNo)}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">${renderStatusBadge(r.status)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // =====================================================================
+      // ADMIN WORKSPACE LOGIC
+      // =====================================================================
+      function switchAdminTab(tabName) {
+        const allTabs = ['dispatches', 'returns', 'engineers', 'master'];
+        allTabs.forEach(t => {
+          const btn = byId(`admin-tab-${t}`);
+          const panel = byId(`admin-panel-${t}`);
+          if (!btn || !panel) return;
+
+          if (t === tabName) {
+            btn.className = 'admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-[#0b192c] text-white cursor-pointer';
+            panel.classList.remove('hidden');
+          } else {
+            btn.className = 'admin-nav-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-700 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-300 cursor-pointer';
+            panel.classList.add('hidden');
+          }
+        });
+
+        if (tabName === 'dispatches') {
+          initAdminDispatchForm();
+          populateAdminFilterSelects();
+          renderAdminDispatches();
+        } else if (tabName === 'returns') {
+          renderAdminReturns();
+        } else if (tabName === 'engineers') {
+          renderEngineerAccounts();
+        } else if (tabName === 'master') {
+          renderMasterLists();
+        }
+      }
+
+      function initAdminDispatchForm() {
+        byId('adm-next-dsp-ref').textContent = nextDispatchId();
+
+        const engSel = byId('adm-dsp-engineer');
+        const activeEngs = store.engineers.filter(u => u.active === true);
+        engSel.innerHTML = '<option value="">-- Select Engineer --</option>' +
+          activeEngs.map(u => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.fullName)} (${escapeHtml(u.employeeId || u.username)})</option>`).join('');
+
+        byId('adm-dsp-bank-region').innerHTML = '<option value="">-- Select Bank / Region --</option>' +
+          store.master.banks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+
+        byId('adm-dsp-courier').innerHTML = '<option value="">-- Select Courier --</option>' +
+          store.master.couriers.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+        const container = byId('adm-spare-rows-container');
+        if (container.children.length === 0) {
+          addLineRow('adm-spare-rows-container', 'adm-line-summary-badge');
+        } else {
+          container.querySelectorAll('.line-part-select').forEach(sel => {
+            const prev = sel.value;
+            sel.innerHTML = buildPartSelectOptions(store.master.parts.includes(prev) ? prev : '');
+          });
+          recalculateLineRows('adm-spare-rows-container', 'adm-line-summary-badge');
+        }
+
+        if (!byId('adm-dsp-date').value) {
+          byId('adm-dsp-date').value = getTodayISO();
+        }
+      }
+
+      function handleAdminEngineerSelect() {
+        const uname = byId('adm-dsp-engineer').value;
+        const user = store.engineers.find(u => u.username === uname);
+        byId('adm-dsp-empid').value = user ? (user.employeeId || '-') : '';
+        byId('adm-dsp-phone').value = user ? (user.phone || '-') : '';
+      }
+
+      function validateAdminDocketField() {
+        const docketVal = (byId('adm-dsp-docket').value || '').trim();
+        const msgEl = byId('adm-dsp-docket-dup-msg');
+        const existingId = findDuplicateDocket(docketVal);
+        if (existingId) {
+          msgEl.textContent = `Docket already exists under ${existingId}.`;
+          msgEl.classList.remove('hidden');
+          return true;
+        }
+        msgEl.classList.add('hidden');
+        msgEl.textContent = '';
+        return false;
+      }
+
+      function resetAdminDispatchForm(clearAlertBox) {
+        byId('admin-dispatch-form').reset();
+        byId('adm-dsp-empid').value = '';
+        byId('adm-dsp-phone').value = '';
+        byId('adm-dsp-date').value = getTodayISO();
+        byId('adm-dsp-docket-dup-msg').classList.add('hidden');
+        byId('adm-next-dsp-ref').textContent = nextDispatchId();
+
+        const container = byId('adm-spare-rows-container');
+        container.innerHTML = '';
+        addLineRow('adm-spare-rows-container', 'adm-line-summary-badge');
+
+        if (clearAlertBox) hideAlert('admin-dispatch-alert');
+      }
+
+      function handleAdminDispatchSubmit(e) {
+        e.preventDefault();
+
+        const targetUname = byId('adm-dsp-engineer').value;
+        const eng = store.engineers.find(u => u.username === targetUname);
+        const atmId = (byId('adm-dsp-atm-id').value || '').trim().toUpperCase();
+        const bankRegion = byId('adm-dsp-bank-region').value;
+        const courierName = byId('adm-dsp-courier').value;
+        const docketNo = (byId('adm-dsp-docket').value || '').trim().toUpperCase();
+        const dispatchDate = byId('adm-dsp-date').value;
+        const remarks = (byId('adm-dsp-remarks').value || '').trim();
+
+        if (!eng || !atmId || !bankRegion || !courierName || !docketNo || !dispatchDate) {
+          showAlert('admin-dispatch-alert', 'error', 'Missing Required Fields', 'Select an engineer and complete all required dispatch fields.');
+          return;
+        }
+
+        const dupRef = findDuplicateDocket(docketNo);
+        if (dupRef) {
+          showAlert('admin-dispatch-alert', 'error', 'Duplicate Docket / AWB', `Docket "${docketNo}" is already recorded under ${dupRef}.`);
+          return;
+        }
+
+        const lineRes = validateAndExtractLineItems('adm-spare-rows-container');
+        if (lineRes.error) {
+          showAlert('admin-dispatch-alert', 'error', 'Invalid Spare Line Items', lineRes.error);
+          return;
+        }
+
+        const dispatchId = nextDispatchId();
+        const record = {
+          dispatchId,
+          submittedAt: new Date().toISOString(),
+          dispatchDate,
+          engineerUsername: eng.username,
+          engineerName: eng.fullName,
+          employeeId: eng.employeeId || '',
+          engineerPhone: eng.phone || '',
+          engineerRegion: eng.region || '',
+          atmId,
+          bankRegion,
+          items: lineRes.items,
+          courierName,
+          docketNo,
+          status: 'Dispatched',
+          remarks
+        };
+
+        store.dispatches.unshift(record);
+        saveStore();
+
+        const units = getTotalUnits(record);
+        showAlert(
+          'admin-dispatch-alert',
+          'success',
+          `Outbound Dispatch Created (${dispatchId})`,
+          `${record.items.length} spare item(s) (${units} unit(s)) dispatched to ${eng.fullName} (${eng.employeeId || eng.username}).`
+        );
+
+        resetAdminDispatchForm(false);
+        populateAdminFilterSelects();
+        renderAdminDispatches();
+        showToast(`Created ${dispatchId}`);
+      }
+
+      function populateAdminFilterSelects() {
+        const engSel = byId('adm-filter-engineer');
+        const prevEng = engSel.value;
+        const engNames = Array.from(new Set([
+          ...store.engineers.map(u => u.fullName),
+          ...store.dispatches.map(d => d.engineerName)
+        ])).filter(Boolean).sort();
+        engSel.innerHTML = '<option value="ALL">All Engineers</option>' +
+          engNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+        if (engNames.includes(prevEng)) engSel.value = prevEng;
+
+        const bankSel = byId('adm-filter-bank');
+        const prevBank = bankSel.value;
+        const bankNames = Array.from(new Set([
+          ...store.master.banks,
+          ...store.dispatches.map(d => d.bankRegion)
+        ])).filter(Boolean);
+        bankSel.innerHTML = '<option value="ALL">All Banks / Regions</option>' +
+          bankNames.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        if (bankNames.includes(prevBank)) bankSel.value = prevBank;
+      }
+
+      function getFilteredDispatches() {
+        const search = (byId('adm-filter-search').value || '').trim().toLowerCase();
+        const engFilter = byId('adm-filter-engineer').value;
+        const bankFilter = byId('adm-filter-bank').value;
+        const statusFilter = byId('adm-filter-status').value;
+        const fromDate = byId('adm-filter-from').value;
+        const toDate = byId('adm-filter-to').value;
+
+        return store.dispatches.filter(d => {
+          if (engFilter !== 'ALL' && d.engineerName !== engFilter) return false;
+          if (bankFilter !== 'ALL' && d.bankRegion !== bankFilter) return false;
+          if (statusFilter !== 'ALL' && d.status !== statusFilter) return false;
+          if (fromDate && d.dispatchDate < fromDate) return false;
+          if (toDate && d.dispatchDate > toDate) return false;
+
+          if (search) {
+            const itemsTxt = getLineItems(d).map(i => `${i.partName} ${i.serialNumber}`).join(' ');
+            const hay = [
+              d.dispatchId,
+              d.employeeId,
+              d.engineerName,
+              d.engineerPhone,
+              d.atmId,
+              d.bankRegion,
+              d.courierName,
+              d.docketNo,
+              itemsTxt
+            ].join(' ').toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderAdminDispatches() {
+        const rows = getFilteredDispatches();
+        const shipments = rows.length;
+        const inProgress = rows.filter(d => d.status === 'Dispatched' || d.status === 'In Transit').length;
+        const delivered = rows.filter(d => d.status === 'Delivered').length;
+        const units = rows.reduce((sum, d) => sum + getTotalUnits(d), 0);
+
+        byId('kpi-total').textContent = shipments;
+        byId('kpi-pending').textContent = inProgress;
+        byId('kpi-delivered').textContent = delivered;
+        byId('kpi-qty').textContent = units;
+        byId('admin-export-count').textContent = shipments;
+
+        byId('adm-filter-info').textContent =
+          shipments === store.dispatches.length
+            ? `${shipments} outbound ${shipments === 1 ? 'shipment' : 'shipments'} (${units} ${units === 1 ? 'unit' : 'units'})`
+            : `Showing ${shipments} of ${store.dispatches.length} outbound shipments (${units} ${units === 1 ? 'unit' : 'units'})`;
+
+        const tbody = byId('adm-dispatches-tbody');
+        const empty = byId('adm-dispatches-empty');
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tbody.innerHTML = rows.map(d => `
+          <tr class="hover:bg-slate-50/90 align-top">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="font-mono text-xs font-bold text-blue-800">${escapeHtml(d.dispatchId)}</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${escapeHtml(formatDateTime(d.submittedAt))}</div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-900">${escapeHtml(d.engineerName)}</div>
+              <div class="font-mono text-[11px] text-slate-600 mt-0.5">${escapeHtml(d.employeeId || '-')}</div>
+              ${d.engineerPhone ? `<div class="font-mono text-[11px] text-slate-500">${escapeHtml(d.engineerPhone)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs font-bold text-slate-900">${escapeHtml(d.atmId)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-700">${escapeHtml(d.bankRegion)}</td>
+            <td class="py-3.5 px-4 min-w-[250px]">
+              ${renderItemsCell(d)}
+              ${d.remarks ? `<div class="text-[11px] text-slate-500 mt-1 max-w-xs truncate">${escapeHtml(d.remarks)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-800">${escapeHtml(d.courierName)}</div>
+              <div class="font-mono text-xs font-semibold text-blue-800">${escapeHtml(d.docketNo)}</div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs font-semibold text-slate-800">${escapeHtml(d.dispatchDate)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <select
+                data-dsp-status-id="${escapeHtml(d.dispatchId)}"
+                aria-label="Status for ${escapeHtml(d.dispatchId)}"
+                class="adm-dsp-status-select rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold border cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-700 ${statusSelectClass(d.status)}"
+              >
+                <option value="Dispatched" ${d.status === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+                <option value="In Transit" ${d.status === 'In Transit' ? 'selected' : ''}>In Transit</option>
+                <option value="Delivered" ${d.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button
+                type="button"
+                data-del-dsp-id="${escapeHtml(d.dispatchId)}"
+                aria-label="Delete ${escapeHtml(d.dispatchId)}"
+                class="adm-del-dsp-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 cursor-pointer"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function resetAdminDispatchFilters() {
+        byId('adm-filter-search').value = '';
+        byId('adm-filter-engineer').value = 'ALL';
+        byId('adm-filter-bank').value = 'ALL';
+        byId('adm-filter-status').value = 'ALL';
+        byId('adm-filter-from').value = '';
+        byId('adm-filter-to').value = '';
+        renderAdminDispatches();
+      }
+
+      function updateDispatchStatus(dispatchId, status) {
+        const item = store.dispatches.find(d => d.dispatchId === dispatchId);
+        if (!item) return;
+        item.status = status;
+        saveStore();
+        renderAdminDispatches();
+        showToast(`${dispatchId} set to ${status}`);
+      }
+
+      function deleteDispatchRecord(dispatchId) {
+        openDialog({
+          title: `Delete Dispatch ${dispatchId}`,
+          description: `Permanently delete outbound dispatch ${dispatchId}?`,
+          mode: 'confirm',
+          confirmLabel: 'Delete',
+          danger: true,
+          onConfirm: () => {
+            store.dispatches = store.dispatches.filter(d => d.dispatchId !== dispatchId);
+            saveStore();
+            renderAdminDispatches();
+            closeDialog();
+            showToast(`Deleted ${dispatchId}`);
+          }
+        });
+      }
+
+      // =====================================================================
+      // ADMIN REDISPATCHES TO STORES TAB
+      // =====================================================================
+      function getFilteredReturns() {
+        const search = (byId('ret-filter-search').value || '').trim().toLowerCase();
+        const statusFilter = byId('ret-filter-status').value;
+
+        return store.returns.filter(r => {
+          if (statusFilter !== 'ALL' && r.status !== statusFilter) return false;
+          if (search) {
+            const itemsTxt = getLineItems(r).map(i => `${i.partName} ${i.serialNumber}`).join(' ');
+            const hay = [
+              r.redispatchId,
+              r.linkedDispatchId,
+              r.employeeId,
+              r.engineerName,
+              r.engineerPhone,
+              r.atmId,
+              r.returnCondition,
+              r.courierName,
+              r.docketNo,
+              itemsTxt
+            ].join(' ').toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderAdminReturns() {
+        const rows = getFilteredReturns();
+        const total = rows.length;
+        const inTransit = rows.filter(r => r.status === 'Redispatched' || r.status === 'In Transit to Stores').length;
+        const received = rows.filter(r => r.status === 'Received at Stores').length;
+        const units = rows.reduce((sum, r) => sum + getTotalUnits(r), 0);
+
+        byId('ret-kpi-total').textContent = total;
+        byId('ret-kpi-pending').textContent = inTransit;
+        byId('ret-kpi-received').textContent = received;
+        byId('ret-kpi-qty').textContent = units;
+        byId('ret-filter-info').textContent = `${total} ${total === 1 ? 'return' : 'returns'} (${units} ${units === 1 ? 'unit' : 'units'})`;
+
+        const tbody = byId('adm-returns-tbody');
+        const empty = byId('adm-returns-empty');
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tbody.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50/90 align-top">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="font-mono text-xs font-bold text-amber-800">${escapeHtml(r.redispatchId)}</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${escapeHtml(formatDateTime(r.submittedAt))}</div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-900">${escapeHtml(r.engineerName)}</div>
+              <div class="font-mono text-[11px] text-slate-600 mt-0.5">${escapeHtml(r.employeeId || '-')}</div>
+              ${r.engineerPhone ? `<div class="font-mono text-[11px] text-slate-500">${escapeHtml(r.engineerPhone)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="font-mono text-xs font-bold text-slate-900">${escapeHtml(r.atmId)}</div>
+              ${r.linkedDispatchId ? `<div class="font-mono text-[11px] text-blue-800 mt-0.5">Ref: ${escapeHtml(r.linkedDispatchId)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-800">${escapeHtml(r.returnCondition)}</td>
+            <td class="py-3.5 px-4 min-w-[250px]">
+              ${renderItemsCell(r)}
+              ${r.remarks ? `<div class="text-[11px] text-slate-500 mt-1 max-w-xs truncate">${escapeHtml(r.remarks)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="text-xs font-semibold text-slate-800">${escapeHtml(r.courierName)}</div>
+              <div class="font-mono text-xs font-semibold text-blue-800">${escapeHtml(r.docketNo)}</div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs font-semibold text-slate-800">${escapeHtml(r.redispatchDate)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <select
+                data-ret-status-id="${escapeHtml(r.redispatchId)}"
+                aria-label="Receipt status for ${escapeHtml(r.redispatchId)}"
+                class="adm-ret-status-select rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold border cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-700 ${statusSelectClass(r.status)}"
+              >
+                <option value="Redispatched" ${r.status === 'Redispatched' ? 'selected' : ''}>Redispatched</option>
+                <option value="In Transit to Stores" ${r.status === 'In Transit to Stores' ? 'selected' : ''}>In Transit to Stores</option>
+                <option value="Received at Stores" ${r.status === 'Received at Stores' ? 'selected' : ''}>Received at Stores</option>
+              </select>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button
+                type="button"
+                data-del-ret-id="${escapeHtml(r.redispatchId)}"
+                aria-label="Delete ${escapeHtml(r.redispatchId)}"
+                class="adm-del-ret-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 cursor-pointer"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function updateReturnStatus(redispatchId, status) {
+        const item = store.returns.find(r => r.redispatchId === redispatchId);
+        if (!item) return;
+        item.status = status;
+        saveStore();
+        renderAdminReturns();
+        showToast(`${redispatchId} set to ${status}`);
+      }
+
+      function deleteReturnRecord(redispatchId) {
+        openDialog({
+          title: `Delete Redispatch ${redispatchId}`,
+          description: `Permanently delete redispatch record ${redispatchId}?`,
+          mode: 'confirm',
+          confirmLabel: 'Delete',
+          danger: true,
+          onConfirm: () => {
+            store.returns = store.returns.filter(r => r.redispatchId !== redispatchId);
+            saveStore();
+            renderAdminReturns();
+            closeDialog();
+            showToast(`Deleted ${redispatchId}`);
+          }
+        });
+      }
+
+      // =====================================================================
+      // EXCEL (.XLSX) EXPORT VIA SHEETJS
+      // =====================================================================
+      function exportExcelWorkbook(scope) {
+        const outboundList = scope === 'all' ? store.dispatches : getFilteredDispatches();
+        const returnList = scope === 'all' ? store.returns : getFilteredReturns();
+
+        if (outboundList.length === 0 && returnList.length === 0) {
+          showToast('No records available to export', true);
+          return;
+        }
+
+        const itemRows = [];
+        outboundList.forEach(d => {
+          const items = getLineItems(d);
+          items.forEach((it, idx) => {
+            itemRows.push({
+              'Dispatch ID': d.dispatchId,
+              'Line #': idx + 1,
+              'Dispatch Date': d.dispatchDate,
+              'Employee ID': d.employeeId || '-',
+              'Engineer Name': d.engineerName,
+              'Phone Number': d.engineerPhone || '-',
+              'ATM ID': d.atmId,
+              'Bank / Region': d.bankRegion,
+              'Spare Part Name': it.partName,
+              'Serial Number': it.serialNumber,
+              'Quantity': it.qty,
+              'Courier Name': d.courierName,
+              'Docket / AWB No': d.docketNo,
+              'Status': d.status,
+              'Remarks': d.remarks || '-'
+            });
+          });
+        });
+
+        const summaryRows = outboundList.map(d => {
+          const items = getLineItems(d);
+          return {
+            'Dispatch ID': d.dispatchId,
+            'Dispatch Date': d.dispatchDate,
+            'Employee ID': d.employeeId || '-',
+            'Engineer Name': d.engineerName,
+            'Phone Number': d.engineerPhone || '-',
+            'ATM ID': d.atmId,
+            'Bank / Region': d.bankRegion,
+            'Spare Items Count': items.length,
+            'Total Units': getTotalUnits(d),
+            'Items & Serials': items.map(i => `${i.partName} [SN:${i.serialNumber}, Qty:${i.qty}]`).join(' | '),
+            'Courier Name': d.courierName,
+            'Docket / AWB No': d.docketNo,
+            'Status': d.status,
+            'Remarks': d.remarks || '-'
+          };
+        });
+
+        const returnRows = [];
+        returnList.forEach(r => {
+          const items = getLineItems(r);
+          const totalUnits = getTotalUnits(r);
+          items.forEach((it, idx) => {
+            returnRows.push({
+              'Redispatch ID': r.redispatchId,
+              'Line #': idx + 1,
+              'Redispatch Date': r.redispatchDate,
+              'Linked Dispatch ID': r.linkedDispatchId || '-',
+              'Employee ID': r.employeeId || '-',
+              'Engineer Name': r.engineerName,
+              'Phone Number': r.engineerPhone || '-',
+              'ATM ID': r.atmId,
+              'Bank / Region': r.bankRegion,
+              'Return Condition': r.returnCondition,
+              'Spare Part Name': it.partName,
+              'Serial Number': it.serialNumber,
+              'Quantity': it.qty,
+              'Shipment Total Units': totalUnits,
+              'Courier Name': r.courierName,
+              'Docket / AWB No': r.docketNo,
+              'Receipt Status': r.status,
+              'Remarks': r.remarks || '-'
+            });
+          });
+        });
+
+        const filename = `ATM_Spares_Reverse_Logistics_${getTodayISO()}.xlsx`;
+
+        if (typeof XLSX === 'undefined') {
+          const fallbackRows = itemRows.length ? itemRows : returnRows;
+          const headers = Object.keys(fallbackRows[0]);
+          const csv = [
+            headers.join(','),
+            ...fallbackRows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
+          ].join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename.replace(/\.xlsx$/i, '.csv');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Exported CSV report');
+          return;
+        }
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(itemRows), 'Stores_To_Engineer_Items');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Stores_Dispatch_Summary');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(returnRows), 'Engineer_Redispatch_Stores');
+        XLSX.writeFile(wb, filename);
+        showToast(`Downloaded ${filename}`);
+      }
+
+      // =====================================================================
+      // ADMIN ENGINEER USER MANAGEMENT
+      // =====================================================================
+      function handleCreateEngineerSubmit(e) {
+        e.preventDefault();
+        const fullName = (byId('new-eng-fullname').value || '').trim();
+        const employeeId = (byId('new-eng-empid').value || '').trim().toUpperCase();
+        const phone = (byId('new-eng-phone').value || '').trim();
+        const username = (byId('new-eng-username').value || '').trim().toLowerCase();
+        const password = (byId('new-eng-password').value || '').trim();
+        const region = (byId('new-eng-region').value || '').trim();
+
+        if (!fullName || !employeeId || !phone || !username || !password) {
+          showAlert('user-mgmt-alert', 'error', 'Missing Required Fields', 'Full Name, Employee ID, Phone Number, Username, and Password are required.');
+          return;
+        }
+
+        if (username === ADMIN_CREDENTIALS.username.toLowerCase()) {
+          showAlert('user-mgmt-alert', 'error', 'Reserved Username', 'That username is reserved for Stores Admin.');
+          return;
+        }
+
+        if (store.engineers.some(u => String(u.employeeId || '').toUpperCase() === employeeId)) {
+          showAlert('user-mgmt-alert', 'error', 'Duplicate Employee ID', `Employee ID "${employeeId}" already exists.`);
+          return;
+        }
+
+        if (store.engineers.some(u => String(u.username || '').toLowerCase() === username)) {
+          showAlert('user-mgmt-alert', 'error', 'Duplicate Username', `Username "${username}" already exists.`);
+          return;
+        }
+
+        store.engineers.unshift({
+          id: 'ENG-' + Date.now(),
+          fullName,
+          employeeId,
+          phone,
+          username,
+          password,
+          region,
+          active: true,
+          createdAt: getTodayISO()
+        });
+        saveStore();
+
+        byId('create-engineer-form').reset();
+        showAlert('user-mgmt-alert', 'success', 'Engineer Account Created', `${fullName} (${employeeId}) can now sign in with username "${username}".`);
+        renderEngineerAccounts();
+        showToast(`Created ${employeeId}`);
+      }
+
+      function renderEngineerAccounts() {
+        const tbody = byId('eng-accounts-tbody');
+        const empty = byId('eng-accounts-empty');
+        byId('eng-accounts-count').textContent = `${store.engineers.length} ${store.engineers.length === 1 ? 'Account' : 'Accounts'}`;
+
+        if (store.engineers.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tbody.innerHTML = store.engineers.map(u => {
+          const shown = revealedPasswords.has(u.id);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs font-bold text-blue-800">${escapeHtml(u.employeeId || '-')}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-semibold text-slate-900 text-xs sm:text-sm">${escapeHtml(u.fullName)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-slate-800">${escapeHtml(u.phone || '-')}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <div class="font-mono text-xs font-semibold text-slate-700">${escapeHtml(u.username)}</div>
+                ${u.region ? `<div class="text-[11px] text-slate-500">${escapeHtml(u.region)}</div>` : ''}
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="font-mono text-xs text-slate-700">${shown ? escapeHtml(u.password) : '••••••••'}</span>
+                <button type="button" data-pwd-id="${escapeHtml(u.id)}" class="eng-pwd-btn ml-2 font-mono text-[11px] font-semibold text-blue-800 hover:underline cursor-pointer">
+                  ${shown ? 'Hide' : 'Show'}
+                </button>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                ${u.active === true
+                  ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Active</span>'
+                  : '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Disabled</span>'}
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-right space-x-1.5">
+                <button type="button" data-edit-id="${escapeHtml(u.id)}" class="eng-edit-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-300 cursor-pointer">
+                  Edit
+                </button>
+                <button type="button" data-reset-id="${escapeHtml(u.id)}" class="eng-reset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 cursor-pointer">
+                  Reset Pwd
+                </button>
+                <button type="button" data-toggle-id="${escapeHtml(u.id)}" class="eng-toggle-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${u.active === true ? 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300' : 'text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300'} cursor-pointer">
+                  ${u.active === true ? 'Disable' : 'Enable'}
+                </button>
+                <button type="button" data-delete-id="${escapeHtml(u.id)}" class="eng-del-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 cursor-pointer">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function editEngineerProfile(userId) {
+        const user = store.engineers.find(u => u.id === userId);
+        if (!user) return;
+
+        openDialog({
+          title: `Edit Engineer (${user.username})`,
+          description: `Update profile details for "${user.username}".`,
+          mode: 'edit-engineer',
+          confirmLabel: 'Save',
+          danger: false,
+          initial: {
+            employeeId: user.employeeId || '',
+            fullName: user.fullName || '',
+            phone: user.phone || '',
+            region: user.region || ''
+          },
+          onConfirm: (vals) => {
+            const empId = (vals.employeeId || '').trim().toUpperCase();
+            const name = (vals.fullName || '').trim();
+            const phone = (vals.phone || '').trim();
+            const region = (vals.region || '').trim();
+
+            if (!empId || !name || !phone) {
+              showToast('Employee ID, Full Name, and Phone Number are required', true);
+              return;
+            }
+            if (store.engineers.some(u => u.id !== user.id && String(u.employeeId || '').toUpperCase() === empId)) {
+              showToast(`Employee ID "${empId}" is already in use`, true);
+              return;
+            }
+
+            user.employeeId = empId;
+            user.fullName = name;
+            user.phone = phone;
+            user.region = region;
+            saveStore();
+            renderEngineerAccounts();
+            closeDialog();
+            showToast(`Updated ${empId}`);
+          }
+        });
+      }
+
+      function resetEngineerPassword(userId) {
+        const user = store.engineers.find(u => u.id === userId);
+        if (!user) return;
+
+        openDialog({
+          title: `Reset Password (${user.username})`,
+          description: `Set a new password for ${user.fullName}.`,
+          mode: 'password',
+          confirmLabel: 'Update Password',
+          danger: false,
+          onConfirm: (pwd) => {
+            const clean = (pwd || '').trim();
+            if (!clean) {
+              showToast('Password cannot be empty', true);
+              return;
+            }
+            user.password = clean;
+            saveStore();
+            renderEngineerAccounts();
+            closeDialog();
+            showToast(`Password updated for ${user.username}`);
+          }
+        });
+      }
+
+      function toggleEngineerActive(userId) {
+        const user = store.engineers.find(u => u.id === userId);
+        if (!user) return;
+        user.active = user.active !== true;
+        saveStore();
+        renderEngineerAccounts();
+        showToast(`${user.username} ${user.active ? 'enabled' : 'disabled'}`);
+      }
+
+      function deleteEngineerUser(userId) {
+        const user = store.engineers.find(u => u.id === userId);
+        if (!user) return;
+
+        openDialog({
+          title: `Delete Engineer (${user.username})`,
+          description: `Delete engineer account for ${user.fullName}?`,
+          mode: 'confirm',
+          confirmLabel: 'Delete',
+          danger: true,
+          onConfirm: () => {
+            store.engineers = store.engineers.filter(u => u.id !== userId);
+            revealedPasswords.delete(userId);
+            saveStore();
+            renderEngineerAccounts();
+            closeDialog();
+            showToast(`Deleted ${user.username}`);
+          }
+        });
+      }
+
+      // =====================================================================
+      // ADMIN MASTER DATA
+      // =====================================================================
+      function renderMasterLists() {
+        ['banks', 'parts', 'couriers'].forEach(cat => {
+          const ul = byId(`list-master-${cat}`);
+          if (!ul) return;
+          const arr = store.master[cat] || [];
+          if (arr.length === 0) {
+            ul.innerHTML = '<li class="p-4 text-xs text-slate-400 text-center">No entries.</li>';
+            return;
+          }
+          ul.innerHTML = arr.map((val, i) => `
+            <li class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
+              <span class="text-xs sm:text-sm text-slate-800">${escapeHtml(val)}</span>
+              <button type="button" data-m-cat="${cat}" data-m-idx="${i}" class="master-del-btn font-mono text-[11px] font-semibold text-slate-500 hover:text-rose-700 px-1.5 py-0.5 rounded cursor-pointer">
+                REMOVE
+              </button>
+            </li>
+          `).join('');
+        });
+      }
+
+      function handleMasterAdd(e) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const cat = form.getAttribute('data-master-form');
+        const input = byId(`input-master-${cat}`);
+        if (!cat || !input) return;
+
+        const val = (input.value || '').trim();
+        if (!val) return;
+
+        if (store.master[cat].some(item => item.toLowerCase() === val.toLowerCase())) {
+          showToast('Entry already exists', true);
+          return;
+        }
+
+        store.master[cat].push(val);
+        saveStore();
+        input.value = '';
+        renderMasterLists();
+        showToast(`Added "${val}"`);
+      }
+
+      // =====================================================================
+      // MODAL DIALOG CONTROLS
+      // =====================================================================
+      function openDialog({ title, description, mode, confirmLabel, danger, initial, onConfirm }) {
+        byId('modal-title').textContent = title;
+        byId('modal-description').textContent = description;
+
+        const pwdWrap = byId('modal-input-wrapper');
+        const editWrap = byId('modal-edit-engineer-wrapper');
+        const pwdInput = byId('modal-text-input');
+        pwdInput.value = '';
+        pwdWrap.classList.add('hidden');
+        editWrap.classList.add('hidden');
+
+        if (mode === 'password') {
+          pwdWrap.classList.remove('hidden');
+        } else if (mode === 'edit-engineer') {
+          editWrap.classList.remove('hidden');
+          byId('edit-eng-empid').value = (initial && initial.employeeId) || '';
+          byId('edit-eng-fullname').value = (initial && initial.fullName) || '';
+          byId('edit-eng-phone').value = (initial && initial.phone) || '';
+          byId('edit-eng-region').value = (initial && initial.region) || '';
+        }
+
+        const btn = byId('modal-submit-btn');
+        btn.textContent = confirmLabel || 'Confirm';
+        btn.className = danger
+          ? 'px-4 py-2 rounded-lg text-sm font-semibold text-white bg-rose-700 hover:bg-rose-800 cursor-pointer'
+          : 'px-4 py-2 rounded-lg text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 cursor-pointer';
+
+        modalConfirmCallback = () => {
+          if (mode === 'password') {
+            onConfirm(pwdInput.value);
+          } else if (mode === 'edit-engineer') {
+            onConfirm({
+              employeeId: byId('edit-eng-empid').value,
+              fullName: byId('edit-eng-fullname').value,
+              phone: byId('edit-eng-phone').value,
+              region: byId('edit-eng-region').value
+            });
+          } else {
+            onConfirm();
+          }
+        };
+
+        byId('action-modal').classList.remove('hidden');
+      }
+
+      function closeDialog() {
+        byId('action-modal').classList.add('hidden');
+        modalConfirmCallback = null;
+      }
+
+      // =====================================================================
+      // EVENT BINDINGS
+      // =====================================================================
+      function bindEvents() {
+        byId('login-form').addEventListener('submit', handleLoginSubmit);
+        byId('btn-toggle-login-pwd').addEventListener('click', toggleLoginPassword);
+        byId('btn-logout').addEventListener('click', handleLogout);
+
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-admin-tab');
+            if (tab) switchAdminTab(tab);
+          });
+        });
+
+        // Engineer form & rows
+        byId('engineer-redispatch-form').addEventListener('submit', handleEngineerRedispatchSubmit);
+        byId('ret-linked-dispatch').addEventListener('change', handleLinkedDispatchSelect);
+        byId('ret-docket').addEventListener('input', validateEngineerDocketField);
+        byId('btn-add-ret-spare-row').addEventListener('click', () => addLineRow('ret-spare-rows-container', 'ret-line-summary-badge'));
+        byId('btn-reset-ret-form').addEventListener('click', () => resetEngineerRedispatchForm(true));
+        byId('eng-inbound-search').addEventListener('input', renderEngineerInbound);
+        byId('eng-ret-history-search').addEventListener('input', renderEngineerReturns);
+
+        const retRowsBox = byId('ret-spare-rows-container');
+        retRowsBox.addEventListener('click', e => {
+          const rm = e.target.closest('.line-remove-btn');
+          if (rm && retRowsBox.children.length > 1) {
+            const row = rm.closest('.spare-line-row');
+            if (row) {
+              row.remove();
+              recalculateLineRows('ret-spare-rows-container', 'ret-line-summary-badge');
+            }
+          }
+        });
+        retRowsBox.addEventListener('input', e => {
+          if (e.target.classList.contains('line-qty-input')) {
+            recalculateLineRows('ret-spare-rows-container', 'ret-line-summary-badge');
+          }
+        });
+
+        // Admin dispatch form & rows
+        byId('admin-dispatch-form').addEventListener('submit', handleAdminDispatchSubmit);
+        byId('adm-dsp-engineer').addEventListener('change', handleAdminEngineerSelect);
+        byId('adm-dsp-docket').addEventListener('input', validateAdminDocketField);
+        byId('btn-add-adm-spare-row').addEventListener('click', () => addLineRow('adm-spare-rows-container', 'adm-line-summary-badge'));
+        byId('btn-reset-adm-form').addEventListener('click', () => resetAdminDispatchForm(true));
+
+        const admRowsBox = byId('adm-spare-rows-container');
+        admRowsBox.addEventListener('click', e => {
+          const rm = e.target.closest('.line-remove-btn');
+          if (rm && admRowsBox.children.length > 1) {
+            const row = rm.closest('.spare-line-row');
+            if (row) {
+              row.remove();
+              recalculateLineRows('adm-spare-rows-container', 'adm-line-summary-badge');
+            }
+          }
+        });
+        admRowsBox.addEventListener('input', e => {
+          if (e.target.classList.contains('line-qty-input')) {
+            recalculateLineRows('adm-spare-rows-container', 'adm-line-summary-badge');
+          }
+        });
+
+        // Admin dispatch filters & exports
+        byId('btn-export-filtered').addEventListener('click', () => exportExcelWorkbook('filtered'));
+        byId('btn-export-all').addEventListener('click', () => exportExcelWorkbook('all'));
+        byId('btn-export-returns-tab').addEventListener('click', () => exportExcelWorkbook('filtered'));
+        byId('btn-reset-adm-filters').addEventListener('click', resetAdminDispatchFilters);
+
+        ['adm-filter-search', 'adm-filter-engineer', 'adm-filter-bank', 'adm-filter-status', 'adm-filter-from', 'adm-filter-to'].forEach(id => {
+          const el = byId(id);
+          if (!el) return;
+          const evt = el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change';
+          el.addEventListener(evt, renderAdminDispatches);
+        });
+
+        const admDspTbody = byId('adm-dispatches-tbody');
+        admDspTbody.addEventListener('change', e => {
+          const sel = e.target.closest('.adm-dsp-status-select');
+          if (sel) updateDispatchStatus(sel.getAttribute('data-dsp-status-id'), sel.value);
+        });
+        admDspTbody.addEventListener('click', e => {
+          const btn = e.target.closest('.adm-del-dsp-btn');
+          if (btn) deleteDispatchRecord(btn.getAttribute('data-del-dsp-id'));
+        });
+
+        // Admin returns filters & table
+        byId('ret-filter-search').addEventListener('input', renderAdminReturns);
+        byId('ret-filter-status').addEventListener('change', renderAdminReturns);
+        byId('btn-reset-ret-filters').addEventListener('click', () => {
+          byId('ret-filter-search').value = '';
+          byId('ret-filter-status').value = 'ALL';
+          renderAdminReturns();
+        });
+
+        const admRetTbody = byId('adm-returns-tbody');
+        admRetTbody.addEventListener('change', e => {
+          const sel = e.target.closest('.adm-ret-status-select');
+          if (sel) updateReturnStatus(sel.getAttribute('data-ret-status-id'), sel.value);
+        });
+        admRetTbody.addEventListener('click', e => {
+          const btn = e.target.closest('.adm-del-ret-btn');
+          if (btn) deleteReturnRecord(btn.getAttribute('data-del-ret-id'));
+        });
+
+        // Admin engineers
+        byId('create-engineer-form').addEventListener('submit', handleCreateEngineerSubmit);
+        byId('eng-accounts-tbody').addEventListener('click', e => {
+          const pwdBtn = e.target.closest('.eng-pwd-btn');
+          if (pwdBtn) {
+            const id = pwdBtn.getAttribute('data-pwd-id');
+            if (revealedPasswords.has(id)) revealedPasswords.delete(id);
+            else revealedPasswords.add(id);
+            renderEngineerAccounts();
+            return;
+          }
+          const editBtn = e.target.closest('.eng-edit-btn');
+          if (editBtn) {
+            editEngineerProfile(editBtn.getAttribute('data-edit-id'));
+            return;
+          }
+          const resetBtn = e.target.closest('.eng-reset-btn');
+          if (resetBtn) {
+            resetEngineerPassword(resetBtn.getAttribute('data-reset-id'));
+            return;
+          }
+          const toggleBtn = e.target.closest('.eng-toggle-btn');
+          if (toggleBtn) {
+            toggleEngineerActive(toggleBtn.getAttribute('data-toggle-id'));
+            return;
+          }
+          const delBtn = e.target.closest('.eng-del-btn');
+          if (delBtn) {
+            deleteEngineerUser(delBtn.getAttribute('data-delete-id'));
+          }
+        });
+
+        // Master data
+        document.querySelectorAll('.master-add-form').forEach(form => {
+          form.addEventListener('submit', handleMasterAdd);
+        });
+        byId('admin-panel-master').addEventListener('click', e => {
+          const delBtn = e.target.closest('.master-del-btn');
+          if (!delBtn) return;
+          const cat = delBtn.getAttribute('data-m-cat');
+          const idx = parseInt(delBtn.getAttribute('data-m-idx'), 10);
+          if (cat && !isNaN(idx) && Array.isArray(store.master[cat])) {
+            store.master[cat].splice(idx, 1);
+            saveStore();
+            renderMasterLists();
+            showToast('Removed entry');
+          }
+        });
+
+        // Alert dismiss & modal
+        document.body.addEventListener('click', e => {
+          const closeBtn = e.target.closest('[data-close-alert]');
+          if (closeBtn) hideAlert(closeBtn.getAttribute('data-close-alert'));
+        });
+        byId('modal-cancel-btn').addEventListener('click', closeDialog);
+        byId('modal-submit-btn').addEventListener('click', () => {
+          if (typeof modalConfirmCallback === 'function') modalConfirmCallback();
+        });
+      }
+
+      loadStore();
+      bindEvents();
+      restoreSession();
+    });
+  </script>
+</body>
+</html>
